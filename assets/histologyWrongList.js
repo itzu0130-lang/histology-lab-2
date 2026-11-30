@@ -1,3 +1,4 @@
+import {isPracticeQuestion} from './histologyPracticeScope.js';
 export function identificationPrompt(q, original = q.prompt) {
   if (!original || q.sectionId === 'indirect') return original;
   const a = (q.sourceAnswer || '').trim().toLowerCase();
@@ -36,6 +37,7 @@ export function makeWrongList(React) {
         for (const snapshot of attempt.questions) {
           if (!ids.delete(snapshot.id)) continue;
           const q = current.get(snapshot.id) || snapshot;
+          if (!isPracticeQuestion(q)) continue;
           rows.push({section, bank, q, key:section.id + '/' + q.id});
         }
       }
