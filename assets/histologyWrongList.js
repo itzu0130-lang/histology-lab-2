@@ -1,4 +1,4 @@
-import {isPracticeQuestion} from './histologyPracticeScope.js';
+import {isPracticeQuestion} from './histologyPracticeScope.js?v=scope3';
 export function identificationPrompt(q, original = q.prompt) {
   if (!original || q.sectionId === 'indirect') return original;
   const a = (q.sourceAnswer || '').trim().toLowerCase();
